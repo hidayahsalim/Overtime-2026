@@ -1,0 +1,6 @@
+{
+  "name": "PayGrid HR — Payroll & OT Malaysia",
+  "description": "Sistem pengurusan gaji, semakan kesatuan & pergerakan staf, laporan penuh HR, dan perkongsian matriks kos OT terhad kepada Admin Jabatan.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,449 @@
+<!DOCTYPE html><html lang="ms"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Share to Dept Admin — PayGrid HR</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="37fb4825c38191f6===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1E3A5F',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EBF1FF',
+        'on-primary-container': '#133155',
+        'secondary': '#006A61',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#F2FFFC',
+        'on-secondary-container': '#005049',
+        'secondary-border': '#89F5E7',
+        'tertiary': '#4338CA',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#F2EFFF',
+        'on-tertiary-container': '#1D00A5',
+        'tertiary-border': '#C3C0FF',
+        'info': '#0053DB',
+        'on-info': '#FFFFFF',
+        'info-container': '#EEF0FF',
+        'on-info-container': '#00174B',
+        'info-border': '#B4C5FF',
+        'warning': '#904D00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFEDE3',
+        'on-warning-container': '#2F1500',
+        'warning-border': '#FFDCC3',
+        'success': '#006C4A',
+        'on-success': '#FFFFFF',
+        'success-container': '#ECFDF5',
+        'on-success-container': '#002114',
+        'success-border': '#A7F3D0',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#690005',
+        'background': '#F8FAFC',
+        'on-background': '#0F172A',
+        'surface': '#F8FAFC',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F1F5F9',
+        'surface-container': '#E2E8F0',
+        'surface-container-high': '#CBD5E1',
+        'on-surface': '#0F172A',
+        'on-surface-variant': '#475569',
+        'outline': '#94A3B8',
+        'outline-variant': '#E2E8F0',
+        'navy-hover': '#162C49',
+        'navy-active': '#2D486D',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Albert Sans"', 'sans-serif'],
+        'headline': ['"Albert Sans"', 'sans-serif'],
+        'title': ['"Albert Sans"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', fontWeight: '600' }],
+        'body-md': ['13px', { lineHeight: '18px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@500;600;700&amp;family=Commissioner:wght@400;500;600&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex bg-surface">
+
+    <!-- Collapsible Left Sidebar -->
+    <aside id="sidebar" class="min-h-screen w-60 bg-primary text-on-primary flex flex-col justify-between shrink-0 transition-all duration-state-change ease-state-change">
+      <div class="flex flex-col gap-gutter-lg p-gutter-lg">
+        <div class="flex items-center justify-between gap-gutter-sm pb-gutter-md border-b border-navy-active">
+          <div class="flex items-center gap-gutter-sm min-w-0">
+            <div class="w-8 h-8 rounded bg-navy-active flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-on-primary text-headline-md" aria-hidden="true">grid_on</span>
+            </div>
+            <div class="sidebar-label flex flex-col min-w-0">
+              <span class="font-headline text-title-md text-on-primary leading-tight">PayGrid HR</span>
+              <span class="font-label text-label-sm text-primary-container">Payroll &amp; OT Malaysia</span>
+            </div>
+          </div>
+          <button id="sidebar-toggle" type="button" aria-label="Kecilkan bar sisi" class="p-gutter-xs rounded text-primary-container hover:bg-navy-active hover:text-on-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">dock_to_left</span>
+          </button>
+        </div>
+
+        <nav aria-label="Aliran Kerja Payroll" class="flex flex-col gap-gutter-xs">
+          <a href="../upload-merge/UploadAndMerge.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-primary-container hover:bg-navy-hover hover:text-on-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-md shrink-0" aria-hidden="true">upload_file</span>
+            <span class="sidebar-label font-label text-label-md" data-design-text-token="label-md">1. Upload &amp; Merge</span>
+          </a>
+
+          <a href="../union-movement-review/UnionAndMovementReview.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-primary-container hover:bg-navy-hover hover:text-on-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-md shrink-0" aria-hidden="true">group_add</span>
+            <span class="sidebar-label font-label text-label-md" data-design-text-token="label-md">2. Union &amp; Movement Review</span>
+          </a>
+
+          <a href="../hr-full-report/HrFullReportDashboard.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-primary-container hover:bg-navy-hover hover:text-on-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-md shrink-0" aria-hidden="true">analytics</span>
+            <span class="sidebar-label font-label text-label-md" data-design-text-token="label-md">3. HR Full Report</span>
+          </a>
+
+          <a href="../share-dept-admin/ShareToDeptAdmin.html" aria-current="page" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded bg-navy-active text-on-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-md shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">lock_person</span>
+            <span class="sidebar-label font-label text-label-lg" data-design-text-token="label-lg">4. Share to Dept Admin</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-gutter-lg border-t border-navy-active flex items-center gap-gutter-sm">
+        <div class="w-8 h-8 rounded-full bg-navy-active flex items-center justify-center shrink-0 font-label text-label-md text-on-primary">NA</div>
+        <div class="sidebar-label flex flex-col min-w-0">
+          <span class="font-label text-label-md text-on-primary">Nurul Ain</span>
+          <span class="font-body text-body-sm text-primary-container">HR Korporat</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <!-- Top Header with Action Bar -->
+      <header class="bg-surface-container-lowest border-b border-outline-variant px-gutter-xl py-gutter-md flex flex-wrap items-center justify-between gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Paparan Admin Jabatan — OT Sahaja</h1>
+          <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Pratonton laporan terhad sebelum dikongsi secara selamat kepada Ketua &amp; Admin Jabatan</span>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <!-- COMPONENT: button-secondary -->
+          <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm bg-surface-container-lowest text-primary rounded border border-outline-variant hover:bg-surface-container-low transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Eksport Excel Jabatan</span>
+          </button>
+
+          <!-- COMPONENT: button-with-icon -->
+          <button id="share-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm bg-primary text-on-primary rounded border border-primary hover:bg-navy-hover active:bg-navy-active transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">send</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Hantar &amp; Kongsi Pautan Jabatan</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="flex-1 p-gutter-xl flex flex-col gap-gutter-lg">
+
+        <!-- Confirmation Toast / Banner -->
+        <div id="share-toast" role="status" class="bg-success-container border border-success-border rounded-md px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm text-on-success-container">
+            <span class="material-symbols-outlined text-headline-md text-success" aria-hidden="true">check_circle</span>
+            <span id="toast-text" class="font-label text-label-lg" data-design-text-token="label-lg">Berjaya Dikongsi — STMB (Technical Operations)</span>
+          </div>
+          <button id="close-toast" type="button" aria-label="Tutup notifikasi" class="text-on-success-container hover:text-success">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <!-- Top Control Bar: Select BU & Department + Prominent Green Privacy Badge -->
+        <section aria-label="Kawalan Jabatan dan Privasi" class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+          <div class="flex flex-wrap items-center gap-gutter-md">
+            <div class="flex items-center gap-gutter-sm">
+              <label for="dept-bu" class="font-label text-label-md text-on-surface-variant">Business Unit:</label>
+              <select id="dept-bu" class="bg-surface-container-lowest border border-outline-variant rounded px-gutter-md py-gutter-xs font-label text-label-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+                <option value="STMB" selected>STMB</option>
+                <option value="NSTP">NSTP</option>
+                <option value="MTV">MTV</option>
+                <option value="OMN">OMN</option>
+              </select>
+            </div>
+
+            <div class="flex items-center gap-gutter-sm">
+              <label for="dept-name" class="font-label text-label-md text-on-surface-variant">Jabatan:</label>
+              <select id="dept-name" class="bg-surface-container-lowest border border-outline-variant rounded px-gutter-md py-gutter-xs font-label text-label-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+                <option value="Technical Operations" selected>Technical Operations</option>
+                <option value="Broadcast Engineering">Broadcast Engineering</option>
+                <option value="News &amp; Current Affairs">News &amp; Current Affairs</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Prominent Green Privacy/Access Badge -->
+          <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded-full bg-success-container text-on-success-container border border-success-border">
+            <span class="material-symbols-outlined text-title-md text-success" aria-hidden="true">verified_user</span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">Mod Terhad: Kos OT Sahaja — Gaji Pokok &amp; Elaun Lain Disembunyikan</span>
+          </span>
+        </section>
+
+        <!-- 4 Compact Department KPI Cards -->
+        <section aria-label="Metrik Jabatan" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-gutter-lg items-stretch">
+          <article class="bg-info-container border border-info-border rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-xs h-full">
+            <span class="font-label text-label-md text-on-info-container" data-design-text-token="label-md">Kos OT Nov</span>
+            <span class="font-display text-display-md text-on-info-container tabular-nums" data-design-text-token="display-md">RM 194,876</span>
+          </article>
+
+          <article class="bg-warning-container border border-warning-border rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-xs h-full">
+            <span class="font-label text-label-md text-on-warning-container" data-design-text-token="label-md">Perubahan MoM</span>
+            <span class="font-display text-display-md text-on-warning-container tabular-nums" data-design-text-token="display-md">+43.9%</span>
+          </article>
+
+          <article class="bg-secondary-container border border-secondary-border rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-xs h-full">
+            <span class="font-label text-label-md text-on-secondary-container" data-design-text-token="label-md">Staf Aktif</span>
+            <span class="font-display text-display-md text-on-secondary-container tabular-nums" data-design-text-token="display-md">106 orang</span>
+          </article>
+
+          <article class="bg-tertiary-container border border-tertiary-border rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-xs h-full">
+            <span class="font-label text-label-md text-on-tertiary-container" data-design-text-token="label-md">Purata OT/Staf</span>
+            <span class="font-display text-display-md text-on-tertiary-container tabular-nums" data-design-text-token="display-md">RM 1,838</span>
+          </article>
+        </section>
+
+        <!-- Preview of Restricted Excel-Style Matrix Table (OT Elements Only) -->
+        <section aria-label="Pratonton Matriks OT Jabatan" class="flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between gap-gutter-md">
+            <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Pratonton Matriks OT — STMB (Technical Operations)</h2>
+            <span class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-on-success-container bg-success-container px-gutter-sm py-gutter-xs rounded border border-success-border">
+              <span class="material-symbols-outlined text-body-md text-success" aria-hidden="true">lock</span>
+              <span>Tiada kolum Gaji Pokok atau Potongan Peribadi</span>
+            </span>
+          </div>
+
+          <div data-component-id="table-compact" data-component-type="table" data-component-variant="compact" class="bg-surface-container-lowest border border-outline-variant rounded overflow-x-auto">
+            <table class="w-full border-collapse text-left">
+              <thead>
+                <tr class="bg-primary text-on-primary">
+                  <th scope="col" class="sticky left-0 z-10 bg-primary px-gutter-md py-gutter-sm border-r border-navy-active font-label text-label-sm whitespace-nowrap">Bulan</th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm border-r border-navy-active text-right font-label text-label-sm whitespace-nowrap">Normal / Off Day</th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm border-r border-navy-active text-right font-label text-label-sm whitespace-nowrap">Rest Day</th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm border-r border-navy-active text-right font-label text-label-sm whitespace-nowrap">Excess Rest Day</th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm border-r border-navy-active text-right font-label text-label-sm whitespace-nowrap">Fixed OT (RD)</th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm border-r border-navy-active text-right font-label text-label-sm whitespace-nowrap">Meal Allowance</th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm border-r border-navy-active text-right font-label text-label-sm whitespace-nowrap">Jumlah OT RM</th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm text-right font-label text-label-sm whitespace-nowrap">Jumlah Jam OT</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-outline-variant">
+                <tr class="bg-surface-container-lowest hover:bg-primary-container transition-colors duration-state-change">
+                  <td class="sticky left-0 z-10 bg-surface-container-lowest px-gutter-md py-gutter-sm border-r border-outline-variant font-label text-label-md text-on-surface whitespace-nowrap">Jan 2026</td>
+                  <td class="px-gutter-md py-gutter-sm border-r border-outline-variant text-right font-mono text-mono-sm tabular-nums whitespace-nowrap">RM 62,400</td>
+                  <td class="px-gutter-md py-gutter-sm border-r border-outline-variant text-right font-mono text-mono-sm tabular-nums whitespace-nowrap">RM 31,200</td>
+                  <td class="px-gutter-md py-gutter-sm border-r border-outline-variant text-right font-mono text-mono-sm tabular-nums whitespace-nowrap">RM 12,150</td>
+                  <td class="px-gutter-md py-gutter-sm border-r border-outline-variant text-right font-mono text-mono-sm tabular-nums whitespace-nowrap">RM 18,400</td>
+                  <td class="px-gutter-md py-gutter-sm border-r border-outline-variant text-right font-mono text-mono-sm tabular-nums whitespace-nowrap">RM 14,120</td>
+                  <td class="px-gutter-md py-gutter-sm border-r border-outline-variant text-right font-mono text-mono-md text-primary tabular-nums whitespace-nowrap">RM 138,270</td>
+                  <td class="px-gutter-md py-gutter-sm text-right font-mono text-mono-sm text-secondary tabular-nums whitespace-nowrap">7,420 jam</td>
+                </tr>
+                <tr class="bg-surface-container-lowest hover:bg-primary-container transition-colors duration-state-change">
+                  <td class="sticky left-0 z-10 bg-surface-container-lowest px-gutter-md py-gutter-sm border-r border-outline-variant font-label text-label-md text-on-surface whitespace-nowrap">Feb 2026</td>
+                  <td class="px-gutter-md py-gutter-sm border-r border-outline-variant text-right font-mono text-mono-sm tabular-nums whitespace-nowrap">RM 55,180</td>
+                  <td class="px-gutter-md py-gutter-sm border-r border-outline-variant text-right font-mono text-mono-sm tabular-nums whitespace-nowrap">RM 27,890</td>
+                  <td class="px-gutter-md py-gutter-sm border-r border-outline-variant text-right font-mono text-mono-sm tabular-nums whitespace-nowrap">RM 10,400</td>
+                  <td class="px-gutter-md py-gutter-sm border-r border-outline-variant text-right font-mono text-mono-sm tabular-nums whitespace-nowrap">RM 17,900</td>
+                  <td class="px-gutter-md py-gutter-sm border-r border-outline-variant text-right font-mono text-mono-sm tabular-nums whitespace-nowrap">RM 12,840</td>
+                  <td class="px-gutter-md py-gutter-sm border-r border-outline-variant text-right font-mono text-mono-md text-primary tabular-nums whitespace-nowrap">RM 124,210</td>
+                  <td class="px-gutter-md py-gutter-sm text-right font-mono text-mono-sm text-secondary tabular-nums whitespace-nowrap">6,680 jam</td>
+                </tr>
+                <tr class="bg-surface-container-lowest hover:bg-primary-container transition-colors duration-state-change">
+                  <td class="sticky left-0 z-10 bg-surface-container-lowest px-gutter-md py-gutter-sm border-r border-outline-variant font-label text-label-md text-on-surface whitespace-nowrap">Mac 2026</td>
+                  <td class="px-gutter-md py-gutter-sm border-r border-outline-variant text-right font-mono text-mono-sm tabular-nums whitespace-nowrap">RM 64,120</td>
+                  <td class="px-gutter-md py-gutter-sm border-r border-outline-variant text-right font-mono text-mono-sm tabular-nums whitespace-nowrap">RM 32,450</td>
+                  <td class="px-gutter-md py-gutter-sm border-r border-outline-variant text-right font-mono text-mono-sm tabular-nums whitespace-nowrap">RM 13,200</td>
+                  <td class="px-gutter-md py-gutter-sm border-r border-outline-variant text-right font-mono text-mono-sm tabular-nums whitespace-nowrap">RM 18,400</td>
+                  <td class="px-gutter-md py-gutter-sm border-r border-outline-variant text-right font-mono text-mono-sm tabular-nums whitespace-nowrap">RM 14,500</td>
+                  <td class="px-gutter-md py-gutter-sm border-r border-outline-variant text-right font-mono text-mono-md text-primary tabular-nums whitespace-nowrap">RM 142,670</td>
+                  <td class="px-gutter-md py-gutter-sm text-right font-mono text-mono-sm text-secondary tabular-nums whitespace-nowrap">7,690 jam</td>
+                </tr>
+                <tr class="bg-surface-container-lowest hover:bg-primary-container transition-colors duration-state-change">
+                  <td class="sticky left-0 z-10 bg-surface-container-lowest px-gutter-md py-gutter-sm border-r border-outline-variant font-label text-label-md text-on-surface whitespace-nowrap">Apr 2026</td>
+                  <td class="px-gutter-md py-gutter-sm border-r border-outline-variant text-right font-mono text-mono-sm tabular-nums whitespace-nowrap">RM 59,800</td>
+                  <td class="px-gutter-md py-gutter-sm border-r border-outline-variant text-right font-mono text-mono-sm tabular-nums whitespace-nowrap">RM 29,600</td>
+                  <td class="px-gutter-md py-gutter-sm border-r border-outline-variant text-right font-mono text-mono-sm tabular-nums whitespace-nowrap">RM 11,450</td>
+                  <td class="px-gutter-md py-gutter-sm border-r border-outline-variant text-right font-mono text-mono-sm tabular-nums whitespace-nowrap">RM 18,400</td>
+                  <td class="px-gutter-md py-gutter-sm border-r border-outline-variant text-right font-mono text-mono-sm tabular-nums whitespace-nowrap">RM 13,600</td>
+                  <td class="px-gutter-md py-gutter-sm border-r border-outline-variant text-right font-mono text-mono-md text-primary tabular-nums whitespace-nowrap">RM 132,850</td>
+                  <td class="px-gutter-md py-gutter-sm text-right font-mono text-mono-sm text-secondary tabular-nums whitespace-nowrap">7,140 jam</td>
+                </tr>
+                <tr class="bg-surface-container-lowest hover:bg-primary-container transition-colors duration-state-change">
+                  <td class="sticky left-0 z-10 bg-surface-container-lowest px-gutter-md py-gutter-sm border-r border-outline-variant font-label text-label-md text-on-surface whitespace-nowrap">Mei 2026</td>
+                  <td class="px-gutter-md py-gutter-sm border-r border-outline-variant text-right font-mono text-mono-sm tabular-nums whitespace-nowrap">RM 61,950</td>
+                  <td class="px-gutter-md py-gutter-sm border-r border-outline-variant text-right font-mono text-mono-sm tabular-nums whitespace-nowrap">RM 30,800</td>
+                  <td class="px-gutter-md py-gutter-sm border-r border-outline-variant text-right font-mono text-mono-sm tabular-nums whitespace-nowrap">RM 12,800</td>
+                  <td class="px-gutter-md py-gutter-sm border-r border-outline-variant text-right font-mono text-mono-sm tabular-nums whitespace-nowrap">RM 18,400</td>
+                  <td class="px-gutter-md py-gutter-sm border-r border-outline-variant text-right font-mono text-mono-sm tabular-nums whitespace-nowrap">RM 13,980</td>
+                  <td class="px-gutter-md py-gutter-sm border-r border-outline-variant text-right font-mono text-mono-md text-primary tabular-nums whitespace-nowrap">RM 137,930</td>
+                  <td class="px-gutter-md py-gutter-sm text-right font-mono text-mono-sm text-secondary tabular-nums whitespace-nowrap">7,410 jam</td>
+                </tr>
+                <tr class="bg-surface-container-lowest hover:bg-primary-container transition-colors duration-state-change">
+                  <td class="sticky left-0 z-10 bg-surface-container-lowest px-gutter-md py-gutter-sm border-r border-outline-variant font-label text-label-md text-on-surface whitespace-nowrap">Jun 2026</td>
+                  <td class="px-gutter-md py-gutter-sm border-r border-outline-variant text-right font-mono text-mono-sm tabular-nums whitespace-nowrap">RM 60,400</td>
+                  <td class="px-gutter-md py-gutter-sm border-r border-outline-variant text-right font-mono text-mono-sm tabular-nums whitespace-nowrap">RM 30,100</td>
+                  <td class="px-gutter-md py-gutter-sm border-r border-outline-variant text-right font-mono text-mono-sm tabular-nums whitespace-nowrap">RM 11,920</td>
+                  <td class="px-gutter-md py-gutter-sm border-r border-outline-variant text-right font-mono text-mono-sm tabular-nums whitespace-nowrap">RM 18,400</td>
+                  <td class="px-gutter-md py-gutter-sm border-r border-outline-variant text-right font-mono text-mono-sm tabular-nums whitespace-nowrap">RM 13,540</td>
+                  <td class="px-gutter-md py-gutter-sm border-r border-outline-variant text-right font-mono text-mono-md text-primary tabular-nums whitespace-nowrap">RM 134,360</td>
+                  <td class="px-gutter-md py-gutter-sm text-right font-mono text-mono-sm text-secondary tabular-nums whitespace-nowrap">7,220 jam</td>
+                </tr>
+                <tr class="bg-surface-container-lowest hover:bg-primary-container transition-colors duration-state-change">
+                  <td class="sticky left-0 z-10 bg-surface-container-lowest px-gutter-md py-gutter-sm border-r border-outline-variant font-label text-label-md text-on-surface whitespace-nowrap">Jul 2026</td>
+                  <td class="px-gutter-md py-gutter-sm border-r border-outline-variant text-right font-mono text-mono-sm tabular-nums whitespace-nowrap">RM 58,900</td>
+                  <td class="px-gutter-md py-gutter-sm border-r border-outline-variant text-right font-mono text-mono-sm tabular-nums whitespace-nowrap">RM 28,900</td>
+                  <td class="px-gutter-md py-gutter-sm border-r border-outline-variant text-right font-mono text-mono-sm tabular-nums whitespace-nowrap">RM 11,100</td>
+                  <td class="px-gutter-md py-gutter-sm border-r border-outline-variant text-right font-mono text-mono-sm tabular-nums whitespace-nowrap">RM 18,400</td>
+                  <td class="px-gutter-md py-gutter-sm border-r border-outline-variant text-right font-mono text-mono-sm tabular-nums whitespace-nowrap">RM 13,180</td>
+                  <td class="px-gutter-md py-gutter-sm border-r border-outline-variant text-right font-mono text-mono-md text-primary tabular-nums whitespace-nowrap">RM 130,480</td>
+                  <td class="px-gutter-md py-gutter-sm text-right font-mono text-mono-sm text-secondary tabular-nums whitespace-nowrap">7,015 jam</td>
+                </tr>
+                <tr class="bg-surface-container-lowest hover:bg-primary-container transition-colors duration-state-change">
+                  <td class="sticky left-0 z-10 bg-surface-container-lowest px-gutter-md py-gutter-sm border-r border-outline-variant font-label text-label-md text-on-surface whitespace-nowrap">Ogos 2026</td>
+                  <td class="px-gutter-md py-gutter-sm border-r border-outline-variant text-right font-mono text-mono-sm tabular-nums whitespace-nowrap">RM 62,100</td>
+                  <td class="px-gutter-md py-gutter-sm border-r border-outline-variant text-right font-mono text-mono-sm tabular-nums whitespace-nowrap">RM 31,400</td>
+                  <td class="px-gutter-md py-gutter-sm border-r border-outline-variant text-right font-mono text-mono-sm tabular-nums whitespace-nowrap">RM 12,450</td>
+                  <td class="px-gutter-md py-gutter-sm border-r border-outline-variant text-right font-mono text-mono-sm tabular-nums whitespace-nowrap">RM 18,400</td>
+                  <td class="px-gutter-md py-gutter-sm border-r border-outline-variant text-right font-mono text-mono-sm tabular-nums whitespace-nowrap">RM 13,890</td>
+                  <td class="px-gutter-md py-gutter-sm border-r border-outline-variant text-right font-mono text-mono-md text-primary tabular-nums whitespace-nowrap">RM 138,240</td>
+                  <td class="px-gutter-md py-gutter-sm text-right font-mono text-mono-sm text-secondary tabular-nums whitespace-nowrap">7,430 jam</td>
+                </tr>
+                <tr class="bg-surface-container-lowest hover:bg-primary-container transition-colors duration-state-change">
+                  <td class="sticky left-0 z-10 bg-surface-container-lowest px-gutter-md py-gutter-sm border-r border-outline-variant font-label text-label-md text-on-surface whitespace-nowrap">Sep 2026</td>
+                  <td class="px-gutter-md py-gutter-sm border-r border-outline-variant text-right font-mono text-mono-sm tabular-nums whitespace-nowrap">RM 59,200</td>
+                  <td class="px-gutter-md py-gutter-sm border-r border-outline-variant text-right font-mono text-mono-sm tabular-nums whitespace-nowrap">RM 29,300</td>
+                  <td class="px-gutter-md py-gutter-sm border-r border-outline-variant text-right font-mono text-mono-sm tabular-nums whitespace-nowrap">RM 11,500</td>
+                  <td class="px-gutter-md py-gutter-sm border-r border-outline-variant text-right font-mono text-mono-sm tabular-nums whitespace-nowrap">RM 18,400</td>
+                  <td class="px-gutter-md py-gutter-sm border-r border-outline-variant text-right font-mono text-mono-sm tabular-nums whitespace-nowrap">RM 13,410</td>
+                  <td class="px-gutter-md py-gutter-sm border-r border-outline-variant text-right font-mono text-mono-md text-primary tabular-nums whitespace-nowrap">RM 131,810</td>
+                  <td class="px-gutter-md py-gutter-sm text-right font-mono text-mono-sm text-secondary tabular-nums whitespace-nowrap">7,090 jam</td>
+                </tr>
+                <tr class="bg-surface-container-lowest hover:bg-primary-container transition-colors duration-state-change">
+                  <td class="sticky left-0 z-10 bg-surface-container-lowest px-gutter-md py-gutter-sm border-r border-outline-variant font-label text-label-md text-on-surface whitespace-nowrap">Okt 2026</td>
+                  <td class="px-gutter-md py-gutter-sm border-r border-outline-variant text-right font-mono text-mono-sm tabular-nums whitespace-nowrap">RM 61,200</td>
+                  <td class="px-gutter-md py-gutter-sm border-r border-outline-variant text-right font-mono text-mono-sm tabular-nums whitespace-nowrap">RM 30,450</td>
+                  <td class="px-gutter-md py-gutter-sm border-r border-outline-variant text-right font-mono text-mono-sm tabular-nums whitespace-nowrap">RM 11,880</td>
+                  <td class="px-gutter-md py-gutter-sm border-r border-outline-variant text-right font-mono text-mono-sm tabular-nums whitespace-nowrap">RM 18,400</td>
+                  <td class="px-gutter-md py-gutter-sm border-r border-outline-variant text-right font-mono text-mono-sm tabular-nums whitespace-nowrap">RM 13,495</td>
+                  <td class="px-gutter-md py-gutter-sm border-r border-outline-variant text-right font-mono text-mono-md text-primary tabular-nums whitespace-nowrap">RM 135,425</td>
+                  <td class="px-gutter-md py-gutter-sm text-right font-mono text-mono-sm text-secondary tabular-nums whitespace-nowrap">7,295 jam</td>
+                </tr>
+                <tr class="bg-primary-container hover:bg-primary-container transition-colors duration-state-change">
+                  <td class="sticky left-0 z-10 bg-primary-container px-gutter-md py-gutter-sm border-r border-outline-variant font-label text-label-lg text-primary whitespace-nowrap">Nov 2026</td>
+                  <td class="px-gutter-md py-gutter-sm border-r border-outline-variant text-right font-mono text-mono-md text-on-surface tabular-nums whitespace-nowrap">RM 88,420</td>
+                  <td class="px-gutter-md py-gutter-sm border-r border-outline-variant text-right font-mono text-mono-md text-on-surface tabular-nums whitespace-nowrap">RM 46,150</td>
+                  <td class="px-gutter-md py-gutter-sm border-r border-outline-variant text-right font-mono text-mono-md text-on-surface tabular-nums whitespace-nowrap">RM 21,986</td>
+                  <td class="px-gutter-md py-gutter-sm border-r border-outline-variant text-right font-mono text-mono-md text-on-surface tabular-nums whitespace-nowrap">RM 19,200</td>
+                  <td class="px-gutter-md py-gutter-sm border-r border-outline-variant text-right font-mono text-mono-md text-on-surface tabular-nums whitespace-nowrap">RM 19,120</td>
+                  <td class="px-gutter-md py-gutter-sm border-r border-outline-variant text-right font-mono text-mono-md text-primary tabular-nums whitespace-nowrap">RM 194,876</td>
+                  <td class="px-gutter-md py-gutter-sm text-right font-mono text-mono-md text-secondary tabular-nums whitespace-nowrap">10,498 jam</td>
+                </tr>
+              </tbody>
+              <tfoot>
+                <tr class="bg-surface-container-low border-t-2 border-primary">
+                  <td class="sticky left-0 z-10 bg-surface-container-low px-gutter-md py-gutter-sm border-r border-outline-variant font-label text-label-lg text-on-surface whitespace-nowrap">Jumlah YTD</td>
+                  <td class="px-gutter-md py-gutter-sm border-r border-outline-variant text-right font-mono text-mono-md text-on-surface tabular-nums whitespace-nowrap">RM 693,670</td>
+                  <td class="px-gutter-md py-gutter-sm border-r border-outline-variant text-right font-mono text-mono-md text-on-surface tabular-nums whitespace-nowrap">RM 346,390</td>
+                  <td class="px-gutter-md py-gutter-sm border-r border-outline-variant text-right font-mono text-mono-md text-on-surface tabular-nums whitespace-nowrap">RM 139,986</td>
+                  <td class="px-gutter-md py-gutter-sm border-r border-outline-variant text-right font-mono text-mono-md text-on-surface tabular-nums whitespace-nowrap">RM 202,700</td>
+                  <td class="px-gutter-md py-gutter-sm border-r border-outline-variant text-right font-mono text-mono-md text-on-surface tabular-nums whitespace-nowrap">RM 154,375</td>
+                  <td class="px-gutter-md py-gutter-sm border-r border-outline-variant text-right font-mono text-mono-md text-primary tabular-nums whitespace-nowrap">RM 1,537,121</td>
+                  <td class="px-gutter-md py-gutter-sm text-right font-mono text-mono-md text-secondary tabular-nums whitespace-nowrap">82,888 jam</td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const sidebar = document.getElementById('sidebar');
+      const toggleBtn = document.getElementById('sidebar-toggle');
+      const labels = document.querySelectorAll('.sidebar-label');
+      toggleBtn.addEventListener('click', function () {
+        const collapsed = sidebar.classList.toggle('w-16');
+        sidebar.classList.toggle('w-60', !collapsed);
+        labels.forEach(function (el) { el.classList.toggle('hidden', collapsed); });
+      });
+
+      const shareBtn = document.getElementById('share-btn');
+      const toast = document.getElementById('share-toast');
+      const toastText = document.getElementById('toast-text');
+      const closeToast = document.getElementById('close-toast');
+      const deptBu = document.getElementById('dept-bu');
+      const deptName = document.getElementById('dept-name');
+
+      shareBtn.addEventListener('click', function () {
+        toastText.textContent = 'Berjaya Dikongsi — ' + deptBu.value + ' (' + deptName.value + ')';
+        toast.hidden = false;
+      });
+      closeToast.addEventListener('click', function () {
+        toast.hidden = true;
+      });
+    })();
+  </script>
+
+
+</body></html>
